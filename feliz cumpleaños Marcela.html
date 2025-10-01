@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarjeta de Cumpleaños</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s;
+      transform-style: preserve-3d;
+    }
+
+    .card.open .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card-front {
+      background: #ff8fab;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .card-back {
+      background: #fff;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-back h2 {
+      color: #ff4d6d;
+      margin: 0;
+    }
+
+    .card-back p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {transform: translateY(0) rotate(0deg);}
+      100% {transform: translateY(100vh) rotate(720deg);}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="card-inner">
+      <div class="card-front">
+        🎁 ¡Ábreme!
+      </div>
+      <div class="card-back">
+        <h2>🎉 Feliz Cumpleaños Marcela 🎂</h2>
+        <p>
+          Que tu día esté lleno de sonrisas, abrazos y mucha alegría 💖.<br>
+          Eres la mejor y espero que sigas cumpliendo muchos años más 🎊
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio de aplausos/fanfarria -->
+  <audio id="aplausos" src="https://www.soundjay.com/human/sounds/applause-8.mp3" preload="auto"></audio>
+
+  <!-- Tu audio personalizado de Vocaroo -->
+  <audio id="personalizado" preload="auto">
+    <source src="https://media.vocaroo.com/mp3/1bn2QSTkCB64" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    const card = document.getElementById('card');
+    const aplausos = document.getElementById('aplausos');
+    const personalizado = document.getElementById('personalizado');
+
+    card.addEventListener('click', () => {
+      card.classList.toggle('open');
+      if (card.classList.contains('open')) {
+        lanzarConfeti();
+        aplausos.currentTime = 0;
+        personalizado.currentTime = 0;
+        aplausos.play().catch(err => console.log("Bloqueo navegador:", err));
+        personalizado.play().catch(err => console.log("Bloqueo navegador:", err));
+      }
+    });
+
+    function lanzarConfeti() {
+      for (let i = 0; i < 100; i++) {
+        const confeti = document.createElement("div");
+        confeti.classList.add("confetti");
+        confeti.style.left = Math.random() * window.innerWidth + "px";
+        confeti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confeti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confeti);
+
+        setTimeout(() => {
+          confeti.remove();
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
